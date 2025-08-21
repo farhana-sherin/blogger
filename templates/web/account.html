@@ -1,0 +1,73 @@
+ 
+{% extends 'base/base.html' %} 
+{% block conatiner %} 
+ 
+ 
+ 
+ {% load static %}
+{% include 'includes/header.html' %}
+
+    <section id="blog-list">
+        <section class="wrapper">
+            <div class="top">
+                <h1>My Blogs</h1>
+                <a href="#">Create</a>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Title</th>
+                        <th>Date</th>
+                        <th>View</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for blog in blog %}
+                    
+                    <tr>
+                        
+                        <td>
+                            <img src="{{ blog.image.url }}" alt="blog">
+                        </td>
+                        <td>{{blog.descritption}}</td>
+                        <td>{{blog.date}}</td>
+                        <td>
+                            <a href="{% url 'web:blog' id=blog.id %}" class="view">View</a>
+                        </td>
+                        <td>
+                            <a href="{% url 'web:edit' id=blog.id %}" class="edit">Edit</a>
+                        </td>
+                        <td>
+                            <a href="{% url 'web:delete' id=blog.id %}" class="delete">Delete</a>
+                        </td>
+                       
+                    </tr>
+                     {% endfor %}
+                  
+                   
+                    
+                </tbody>
+            </table>
+            <div class="bottom">
+                <div class="pagination">
+                    <a href="#" class="prev">
+                        <img src="{% static 'images/left-arrow.png'%}" alt="prev">
+                    </a>
+                    <a href="#" class="active">1</a>
+                    <a href="#">2</a>
+                    <span>...</span>
+                    <a href="#">7</a>
+                    <a href="#">8</a>
+                    <a href="#" class="next">
+                        <img src="{% static 'images/right-arrow.png'%}" alt="next">
+                    </a>
+                </div>
+            </div>
+        </section>
+    </section>
+
+
+{% endblock %}

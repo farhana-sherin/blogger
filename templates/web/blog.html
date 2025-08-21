@@ -1,0 +1,45 @@
+{% extends 'base/base.html' %}
+{% block conatiner %}
+
+
+
+{% load static %}
+{% include 'includes/header.html'%}
+
+<section id="blog-details">
+    <section class="wrapper">
+        
+        <div class="left">
+
+            <h1>{{blog.heading}}</h1>
+            <p>{{blog.descritption}}</p>
+            <div>
+                <p>{{blog.author.user.first_name}} {{blog.author.user.last_name}}</p>
+                <p>{{blog.date}}</p>
+            </div>
+
+            <img src="{{blog.image.url}}" alt="blog">
+            <p>{{blog.long_des}}</p>
+           
+        </div>
+           
+        <div class="right">
+            <h3>Recent Blogs</h3>
+            {% for blog in blogs %}
+         
+            <div>
+                <img src="{{blog.image.url}}" alt="blog">
+                <a href="{% url 'web:blog' id=blog.id %}">
+                    <h3>{{blog.heading}}</h3>
+                </a>
+            </div>
+            {% endfor %}
+
+
+
+
+        </div>
+    </section>
+</section>
+
+{% endblock %}

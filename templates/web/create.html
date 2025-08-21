@@ -1,0 +1,46 @@
+ 
+{% extends 'base/base.html' %} 
+{% block conatiner %} 
+ 
+ 
+ 
+ {% load static %}
+
+    {% include 'includes/header.html'%}
+    <section id="create">
+        <section class="wrapper">
+            <h1>Create a new blog</h1>
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-control">
+                    <input type="text" name="title" value="{{blog.heading}}" placeholder="Enter title">
+                </div>
+                <div class="form-control">
+                    <label for="blog-image">Featured Image:</label>
+                    <input type="file" name="image" value="{{blog.image}}" id="blog-image">
+                </div>
+                <div class="form-control">
+                    <input type="text" name="short_description"  value="{{ blog.descritption}} "placeholder="Enter short description">
+                </div>
+                <div class="form-control">
+                    <select name="category" value="{{blog.categorys}}" id="">
+                        {% for category in category %}
+                        <option value="{{category.id}}">{{category.name}}</option>
+                        
+                        {% endfor %}
+                    </select>
+                </div>
+                <!-- <div class="form-control">
+                    <input type="text" name="tags" placeholder="Enter tags (seperate using comma)">
+                </div> -->
+                <div class="form-control">
+                    <textarea name="description"   id="" cols="30" rows="10" placeholder="Enter blog"> {{blog.long_des}}</textarea>
+                </div>
+                <div class="btn">
+                    <input type="submit" value="Create">
+                </div>
+            </form>
+        </section>
+    </section>
+
+{% endblock %}
